@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "panteon:block/cabeza_ah_puch"
+  },
+  "facing=east": {
+   "model": "panteon:block/cabeza_ah_puch",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "panteon:block/cabeza_ah_puch",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "panteon:block/cabeza_ah_puch",
+   "y": 270
+  }
+ }
+}

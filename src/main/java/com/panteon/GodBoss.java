@@ -221,6 +221,7 @@ public class GodBoss extends Monster {
     protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHit) {
         super.dropCustomDeathLoot(source, looting, recentlyHit);
         spawnAtLocation(Panteon.WEAPONS.get(god).get());
+        spawnAtLocation(Panteon.HEADS.get(god).get());
     }
 
     @Override

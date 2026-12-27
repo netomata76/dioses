@@ -15,7 +15,9 @@ Si la compilación falla, copia el error completo y pégalo en el chat.
 
 ## Cómo jugar
 Busca el templo, abre los cofres (traen la ofrenda), y haz clic derecho en el altar con la ofrenda en la mano.
-Cada jefe suelta su arma al morir.
+Cada jefe suelta su arma, su cabeza (decoración o casco) y botín raro al morir.
+La entrada a la sala del jefe está en la parte de atrás de la pirámide; arriba hay santuarios con cofres
+y a los lados de la sala hay dos cámaras del tesoro.
 
 | Dios | Dónde | Ofrenda | Ataques | Arma |
 |---|---|---|---|---|

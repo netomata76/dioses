@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "panteon:block/cabeza_kukulkan"
+  },
+  "facing=east": {
+   "model": "panteon:block/cabeza_kukulkan",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "panteon:block/cabeza_kukulkan",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "panteon:block/cabeza_kukulkan",
+   "y": 270
+  }
+ }
+}

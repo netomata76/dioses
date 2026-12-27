@@ -1,6 +1,8 @@
 package com.panteon;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -34,6 +36,7 @@ public class Panteon {
 
     public static final Map<God, RegistryObject<EntityType<GodBoss>>> BOSSES = new EnumMap<>(God.class);
     public static final Map<God, RegistryObject<Item>> WEAPONS = new EnumMap<>(God.class);
+    public static final Map<God, RegistryObject<Item>> HEADS = new EnumMap<>(God.class);
     private static final Map<God, RegistryObject<Item>> ALTARS = new EnumMap<>(God.class);
     private static final Map<God, RegistryObject<Item>> EGGS = new EnumMap<>(God.class);
 
@@ -53,6 +56,16 @@ public class Panteon {
                     BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.STONE).lightLevel(s -> 10)));
             ALTARS.put(god, ITEMS.register("altar_" + god.id, () -> new BlockItem(altar.get(), new Item.Properties())));
 
+            RegistryObject<Block> head = BLOCKS.register("cabeza_" + god.id, () -> new HeadBlock(
+                    BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.BONE_BLOCK).noOcclusion()));
+            HEADS.put(god, ITEMS.register("cabeza_" + god.id,
+                    () -> new BlockItem(head.get(), new Item.Properties().rarity(Rarity.EPIC).fireResistant()) {
+                        @Override
+                        public EquipmentSlot getEquipmentSlot(ItemStack stack) {
+                            return EquipmentSlot.HEAD;
+                        }
+                    }));
+
             WEAPONS.put(god, ITEMS.register("arma_" + god.id, () -> new GodWeapon(god)));
             EGGS.put(god, ITEMS.register("huevo_" + god.id,
                     () -> new ForgeSpawnEggItem(boss, god.color1, god.color2, new Item.Properties())));
@@ -66,6 +79,7 @@ public class Panteon {
                         output.accept(ALTARS.get(god).get());
                         output.accept(WEAPONS.get(god).get());
                         output.accept(EGGS.get(god).get());
+                        output.accept(HEADS.get(god).get());
                     }
                 })
                 .build());
