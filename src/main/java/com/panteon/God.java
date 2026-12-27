@@ -24,6 +24,16 @@ public enum God {
         this.color2 = color2;
     }
 
+    /** Nombre del encantamiento exclusivo de su arma. */
+    public String enchantId() {
+        return switch (this) {
+            case TLALOC -> "tormenta_eterna";
+            case HUITZILOPOCHTLI -> "sol_ardiente";
+            case KUKULKAN -> "aliento_del_viento";
+            case AH_PUCH -> "devorador_de_almas";
+        };
+    }
+
     /** Ofrenda que pide el altar. */
     public Item offering() {
         return switch (this) {

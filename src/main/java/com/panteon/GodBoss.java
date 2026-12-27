@@ -14,6 +14,7 @@ import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -35,6 +36,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GodBoss extends Monster {
+    public static final int DEATH_TICKS = 100;
+
     private final God god;
     private final ServerBossEvent bar;
     private final List<Vec3> marks = new ArrayList<>();
@@ -217,10 +220,26 @@ public class GodBoss extends Monster {
         playSound(sound, 2.0F, 1.0F);
     }
 
+    /** Muerte larga, con la animacion propia de cada dios. */
+    @Override
+    protected void tickDeath() {
+        deathTime++;
+        setDeltaMovement(Vec3.ZERO);
+        if (!(level() instanceof ServerLevel server)) return;
+
+        bar.setProgress(0.0F);
+        DeathEffects.tick(server, this, god, deathTime);
+        if (deathTime >= DEATH_TICKS && !isRemoved()) {
+            DeathEffects.finale(server, this, god);
+            server.broadcastEntityEvent(this, (byte) 60);
+            remove(Entity.RemovalReason.KILLED);
+        }
+    }
+
     @Override
     protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHit) {
         super.dropCustomDeathLoot(source, looting, recentlyHit);
-        spawnAtLocation(Panteon.WEAPONS.get(god).get());
+        spawnAtLocation(GodWeapon.enchanted(god));
         spawnAtLocation(Panteon.HEADS.get(god).get());
     }
 

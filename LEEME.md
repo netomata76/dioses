@@ -28,6 +28,10 @@ y a los lados de la sala hay dos cámaras del tesoro.
 
 El tercer ataque aparece cuando el jefe baja de la mitad de vida.
 
+## Armas encantadas
+Cada arma cae ya encantada, con su encantamiento exclusivo en nivel I. El jefe suelta además el libro de
+nivel III para mejorarla en un yunque: Tormenta Eterna, Sol Ardiente, Aliento del Viento y Devorador de Almas.
+
 ## Comandos útiles (con trucos activados)
 - `/locate structure panteon:tlaloc` (o `huitzilopochtli`, `kukulkan`, `ah_puch`)
 - Los templos solo aparecen en chunks nuevos.

@@ -10,6 +10,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -36,6 +37,8 @@ public class Panteon {
 
     public static final Map<God, RegistryObject<EntityType<GodBoss>>> BOSSES = new EnumMap<>(God.class);
     public static final Map<God, RegistryObject<Item>> WEAPONS = new EnumMap<>(God.class);
+    private static final DeferredRegister<Enchantment> ENCHANTMENTS = DeferredRegister.create(ForgeRegistries.ENCHANTMENTS, MODID);
+    public static final Map<God, RegistryObject<Enchantment>> ENCHANTS = new EnumMap<>(God.class);
     public static final Map<God, RegistryObject<Item>> HEADS = new EnumMap<>(God.class);
     private static final Map<God, RegistryObject<Item>> ALTARS = new EnumMap<>(God.class);
     private static final Map<God, RegistryObject<Item>> EGGS = new EnumMap<>(God.class);
@@ -66,6 +69,8 @@ public class Panteon {
                         }
                     }));
 
+            ENCHANTS.put(god, ENCHANTMENTS.register(god.enchantId(), () -> new GodEnchantment(god)));
+
             WEAPONS.put(god, ITEMS.register("arma_" + god.id, () -> new GodWeapon(god)));
             EGGS.put(god, ITEMS.register("huevo_" + god.id,
                     () -> new ForgeSpawnEggItem(boss, god.color1, god.color2, new Item.Properties())));
@@ -77,7 +82,7 @@ public class Panteon {
                 .displayItems((params, output) -> {
                     for (God god : God.values()) {
                         output.accept(ALTARS.get(god).get());
-                        output.accept(WEAPONS.get(god).get());
+                        output.accept(GodWeapon.enchanted(god));
                         output.accept(EGGS.get(god).get());
                         output.accept(HEADS.get(god).get());
                     }
@@ -91,6 +96,7 @@ public class Panteon {
         ITEMS.register(bus);
         ENTITIES.register(bus);
         TABS.register(bus);
+        ENCHANTMENTS.register(bus);
         bus.addListener(this::registerAttributes);
     }
 
