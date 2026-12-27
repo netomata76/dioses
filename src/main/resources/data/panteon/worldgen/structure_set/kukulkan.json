@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "panteon:kukulkan",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 32,
+    "separation": 10,
+    "salt": 81120433
+  }
+}

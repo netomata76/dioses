@@ -1,0 +1,35 @@
+# Panteón Mexica y Maya (Forge 1.20.1)
+
+## Cómo convertirlo en un .jar
+1. Instala el **JDK 17** (por ejemplo, Temurin 17).
+2. Descarga el **MDK de Forge 1.20.1** (47.x) desde https://files.minecraftforge.net y descomprímelo.
+3. Borra la carpeta `src` del MDK y copia la carpeta `src` de este zip en su lugar.
+4. (Opcional) En `gradle.properties` del MDK cambia `mod_id=panteon` y `mod_group_id=com.panteon`.
+5. Abre una terminal en la carpeta del MDK y ejecuta `gradlew build` (Windows) o `./gradlew build` (Mac/Linux).
+   La primera vez tarda bastante porque descarga Minecraft.
+6. El mod queda en `build/libs/`. Cópialo a tu carpeta `mods` con Forge 1.20.1 instalado.
+
+Para probar sin instalar: `gradlew runClient`.
+
+Si la compilación falla, copia el error completo y pégalo en el chat.
+
+## Cómo jugar
+Busca el templo, abre los cofres (traen la ofrenda), y haz clic derecho en el altar con la ofrenda en la mano.
+Cada jefe suelta su arma al morir.
+
+| Dios | Dónde | Ofrenda | Ataques | Arma |
+|---|---|---|---|---|
+| Tláloc | Pantano, manglar, río | Nenúfar | Rayos, diluvio, ahogados | Bastón de la Tormenta (rayo) |
+| Huitzilopochtli | Desierto, sabana, badlands | Pluma | Embestida, serpiente de fuego, furia solar | Xiuhcóatl (fuego) |
+| Kukulkán | Jungla | Lingote de oro | Viento, mordida venenosa, arañas | Macuahuitl Emplumado (vuelo) |
+| Ah Puch | Bosque oscuro, taiga | Hueso | Marchitamiento, robo de vida, esqueletos | Guadaña de Xibalbá (robo de vida) |
+
+El tercer ataque aparece cuando el jefe baja de la mitad de vida.
+
+## Comandos útiles (con trucos activados)
+- `/locate structure panteon:tlaloc` (o `huitzilopochtli`, `kukulkan`, `ah_puch`)
+- Los templos solo aparecen en chunks nuevos.
+- En modo creativo los jefes no te atacan; prueba las peleas en supervivencia.
+
+## Ajustes
+La vida y el daño de cada dios están en `src/main/java/com/panteon/God.java`.
