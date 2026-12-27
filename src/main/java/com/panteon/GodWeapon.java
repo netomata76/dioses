@@ -59,6 +59,26 @@ public class GodWeapon extends SwordItem {
                 stack.enchant(Enchantments.SWEEPING_EDGE, 2);
                 stack.enchant(Enchantments.MENDING, 1);
             }
+            case THOR -> {
+                stack.enchant(Enchantments.SHARPNESS, 5);
+                stack.enchant(Enchantments.KNOCKBACK, 2);
+                stack.enchant(Enchantments.MENDING, 1);
+            }
+            case ODIN -> {
+                stack.enchant(Enchantments.SHARPNESS, 5);
+                stack.enchant(Enchantments.MOB_LOOTING, 3);
+                stack.enchant(Enchantments.MENDING, 1);
+            }
+            case LOKI -> {
+                stack.enchant(Enchantments.SHARPNESS, 4);
+                stack.enchant(Enchantments.FIRE_ASPECT, 2);
+                stack.enchant(Enchantments.MOB_LOOTING, 3);
+            }
+            case HEL -> {
+                stack.enchant(Enchantments.SMITE, 4);
+                stack.enchant(Enchantments.SWEEPING_EDGE, 3);
+                stack.enchant(Enchantments.MENDING, 1);
+            }
         }
         return stack;
     }
@@ -80,6 +100,13 @@ public class GodWeapon extends SwordItem {
                 }
                 case KUKULKAN -> target.addEffect(new MobEffectInstance(MobEffects.POISON, 40 * level, 1), attacker);
                 case AH_PUCH -> attacker.heal(level);
+                case THOR -> target.knockback(0.5D * level, attacker.getX() - target.getX(), attacker.getZ() - target.getZ());
+                case ODIN -> {
+                    target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0), attacker);
+                    target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 40 * level, 0), attacker);
+                }
+                case LOKI -> target.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 60 * level, 0), attacker);
+                case HEL -> target.setTicksFrozen(target.getTicksRequiredToFreeze() + 60 * level);
             }
         }
         return super.hurtEnemy(stack, target, attacker);
@@ -95,6 +122,16 @@ public class GodWeapon extends SwordItem {
                 case HUITZILOPOCHTLI -> Powers.fireLine(server, player, player.getEyePosition(), player.getLookAngle(), 10.0F + 3.0F * power);
                 case KUKULKAN -> wind(server, player, power);
                 case AH_PUCH -> harvest(server, player, power);
+                case THOR -> {
+                    Powers.lightning(server, player, player.pick(40.0D, 0.0F, false).getLocation(), 12.0F + 3.0F * power);
+                    for (LivingEntity e : around(server, player, 5.0D + power)) {
+                        e.knockback(1.5D, player.getX() - e.getX(), player.getZ() - e.getZ());
+                        e.hurt(server.damageSources().indirectMagic(player, player), 6.0F);
+                    }
+                }
+                case ODIN -> spear(server, player, power);
+                case LOKI -> blink(server, player, power);
+                case HEL -> blizzard(server, player, power);
             }
             player.getCooldowns().addCooldown(this, god == God.AH_PUCH ? 160 : 80);
             stack.hurtAndBreak(2, player, p -> p.broadcastBreakEvent(hand));
@@ -127,6 +164,45 @@ public class GodWeapon extends SwordItem {
             }
         }
         level.playSound(null, player.blockPosition(), SoundEvents.WITHER_SHOOT, SoundSource.PLAYERS, 1.0F, 0.7F);
+    }
+
+    private void spear(ServerLevel level, Player player, int power) {
+        Vec3 start = player.getEyePosition();
+        double reach = player.pick(30.0D, 0.0F, false).getLocation().distanceTo(start);
+        java.util.Set<LivingEntity> hits = new java.util.HashSet<>();
+        for (double d = 1.0D; d <= reach; d += 0.8D) {
+            Vec3 p = start.add(player.getLookAngle().scale(d));
+            level.sendParticles(ParticleTypes.END_ROD, p.x, p.y, p.z, 1, 0, 0, 0, 0);
+            hits.addAll(level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(p, p).inflate(0.7D),
+                    e -> e != player && e.isAlive()));
+        }
+        for (LivingEntity e : hits) e.hurt(level.damageSources().indirectMagic(player, player), 14.0F + 4.0F * power);
+        level.playSound(null, player.blockPosition(), SoundEvents.TRIDENT_THROW, SoundSource.PLAYERS, 1.0F, 1.0F);
+    }
+
+    private void blink(ServerLevel level, Player player, int power) {
+        level.sendParticles(ParticleTypes.WITCH, player.getX(), player.getY() + 1, player.getZ(), 40, 0.4, 0.8, 0.4, 0);
+        // busca hacia atras el primer sitio libre para no quedar dentro de un muro
+        for (double d = 8.0D + 2.0D * power; d >= 1.0D; d -= 0.5D) {
+            Vec3 to = player.position().add(player.getLookAngle().scale(d));
+            if (level.noCollision(player, player.getBoundingBox().move(to.subtract(player.position())))) {
+                player.teleportTo(to.x, to.y, to.z);
+                player.resetFallDistance();
+                break;
+            }
+        }
+        player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 60 + 40 * power, 0));
+        level.playSound(null, player.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.2F);
+    }
+
+    private void blizzard(ServerLevel level, Player player, int power) {
+        for (LivingEntity e : around(level, player, 7.0D + power)) {
+            e.setTicksFrozen(e.getTicksRequiredToFreeze() + 100);
+            e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 2), player);
+            e.hurt(level.damageSources().indirectMagic(player, player), 7.0F + 2.0F * power);
+        }
+        level.sendParticles(ParticleTypes.SNOWFLAKE, player.getX(), player.getY() + 1, player.getZ(), 300, 4, 1, 4, 0.05);
+        level.playSound(null, player.blockPosition(), SoundEvents.PLAYER_HURT_FREEZE, SoundSource.PLAYERS, 1.0F, 0.7F);
     }
 
     private List<LivingEntity> around(Level level, Player player, double range) {

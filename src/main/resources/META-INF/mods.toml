@@ -5,8 +5,8 @@ license="All Rights Reserved"
 [[mods]]
 modId="panteon"
 version="1.0.0"
-displayName="Panteon Mexica y Maya"
-description="Dioses mexicas y mayas como jefes, con templos y armas."
+displayName="Panteon de los Dioses"
+description="Dioses mexicas, mayas y nordicos como jefes, con templos y armas."
 
 [[dependencies.panteon]]
 modId="forge"

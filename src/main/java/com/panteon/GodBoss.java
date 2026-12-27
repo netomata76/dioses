@@ -104,6 +104,10 @@ public class GodBoss extends Monster {
             case HUITZILOPOCHTLI -> huitzilopochtli(target);
             case KUKULKAN -> kukulkan(target);
             case AH_PUCH -> ahPuch(target);
+            case THOR -> thor(target);
+            case ODIN -> odin(target);
+            case LOKI -> loki(target);
+            case HEL -> hel(target);
         }
     }
 
@@ -185,6 +189,90 @@ public class GodBoss extends Monster {
         } else { // Ejercito de muertos
             summon(EntityType.SKELETON, 3, target);
         }
+    }
+
+    private void thor(LivingEntity target) {
+        if (turn == 0) { // Lanzamiento de Mjolnir
+            beam(target, ParticleTypes.ELECTRIC_SPARK, 9);
+            sound(SoundEvents.TRIDENT_THROW);
+        } else if (turn == 1) { // Tormenta sobre los jugadores
+            for (Player p : nearbyPlayers(24)) marks.add(p.position());
+            marks.add(target.position().add(0, 0, 3));
+            marks.add(target.position().add(0, 0, -3));
+            markTimer = 20;
+            sound(SoundEvents.EVOKER_PREPARE_ATTACK);
+        } else { // Golpe que hace temblar la tierra
+            particles(ParticleTypes.EXPLOSION, position().add(0, 0.5, 0), 30, 4.0D);
+            sound(SoundEvents.GENERIC_EXPLODE);
+            for (Player p : nearbyPlayers(8)) push(p, 1.2D, 0.9D, 8);
+        }
+    }
+
+    private void odin(LivingEntity target) {
+        if (turn == 0) { // Gungnir nunca falla
+            beam(target, ParticleTypes.END_ROD, 11);
+            sound(SoundEvents.TRIDENT_THROW);
+        } else if (turn == 1) { // Geri y Freki, sus lobos
+            summon(EntityType.WOLF, 2, target);
+            sound(SoundEvents.WOLF_GROWL);
+        } else { // Huginn y Muninn: sombra de cuervos
+            particles(ParticleTypes.SQUID_INK, target.position().add(0, 1.5, 0), 120, 1.5D);
+            for (Player p : nearbyPlayers(16)) {
+                effect(p, new MobEffectInstance(MobEffects.DARKNESS, 100, 0));
+                magic(p, 6);
+            }
+        }
+    }
+
+    private void loki(LivingEntity target) {
+        if (turn == 0) { // Desaparece y aparece a tu espalda
+            particles(ParticleTypes.WITCH, position().add(0, 1.5, 0), 80, 1.0D);
+            Vec3 behind = target.position().subtract(target.getLookAngle().multiply(2.5, 0, 2.5));
+            randomTeleport(behind.x, target.getY(), behind.z, false);
+            addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 30, 0));
+            sound(SoundEvents.ENDERMAN_TELEPORT);
+        } else if (turn == 1) { // Fuego de Laevateinn
+            Powers.fireLine((ServerLevel) level(), this, getEyePosition(),
+                    target.getEyePosition().subtract(getEyePosition()).normalize(), 8.0F);
+        } else { // Ilusiones
+            summon(EntityType.VEX, 3, target);
+            effect(target, new MobEffectInstance(MobEffects.CONFUSION, 120, 0));
+            sound(SoundEvents.ILLUSIONER_MIRROR_MOVE);
+        }
+    }
+
+    private void hel(LivingEntity target) {
+        if (turn == 0) { // Ventisca
+            particles(ParticleTypes.SNOWFLAKE, position().add(0, 1.5, 0), 500, 5.0D);
+            sound(SoundEvents.PLAYER_HURT_FREEZE);
+            for (Player p : nearbyPlayers(10)) {
+                p.setTicksFrozen(p.getTicksRequiredToFreeze() + 120);
+                effect(p, new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
+                magic(p, 5);
+            }
+        } else if (turn == 1) { // Los muertos de Helheim
+            summon(EntityType.STRAY, 3, target);
+        } else { // Toque de la muerte
+            particles(ParticleTypes.SOUL, target.position().add(0, 1, 0), 60, 0.8D);
+            sound(SoundEvents.WITHER_SHOOT);
+            if (magic(target, 9)) heal(20.0F);
+            effect(target, new MobEffectInstance(MobEffects.WITHER, 80, 0));
+        }
+    }
+
+    /** Proyectil instantaneo dibujado con particulas; las paredes lo detienen. */
+    private void beam(LivingEntity target, ParticleOptions type, float damage) {
+        Vec3 start = getEyePosition();
+        Vec3 line = target.getEyePosition().subtract(start);
+        for (int i = 1; i < 24; i++) particles(type, start.add(line.scale(i / 24.0D)), 3, 0.1D);
+        if (hasLineOfSight(target)) magic(target, damage);
+    }
+
+    private void push(Player p, double force, double up, float damage) {
+        Vec3 away = p.position().subtract(position()).normalize();
+        p.setDeltaMovement(away.x * force, up, away.z * force);
+        p.hurtMarked = true;
+        magic(p, damage);
     }
 
     private List<Player> nearbyPlayers(double range) {

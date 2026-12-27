@@ -55,6 +55,32 @@ public final class DeathEffects {
                 particles(level, ParticleTypes.LARGE_SMOKE, x, y + 0.2, z, 6, 1.0, 0.1);
                 if (time % 12 == 0) sound(level, boss, SoundEvents.BONE_BLOCK_BREAK, 0.6F);
             }
+            case THOR -> { // da nueve pasos hacia atras y cae, como en el Ragnarok
+                if (time == 1) sound(level, boss, SoundEvents.LIGHTNING_BOLT_THUNDER, 0.5F);
+                particles(level, ParticleTypes.ELECTRIC_SPARK, x, y + 2, z, 20, 1.2, 1.5);
+                if (time % 8 == 0 && time <= 72) sound(level, boss, SoundEvents.ANVIL_LAND, 0.5F);
+                if (time % 25 == 0) bolt(level, x + Math.cos(angle) * 3, y, z + Math.sin(angle) * 3);
+            }
+            case ODIN -> { // Fenrir lo devora: un torbellino de sombras y cuervos
+                if (time == 1) sound(level, boss, SoundEvents.WOLF_HOWL, 0.5F);
+                ring(level, ParticleTypes.SQUID_INK, x, y + 0.3 + p * 3, z, 3.5 - p * 3, angle, 8);
+                ring(level, ParticleTypes.LARGE_SMOKE, x, y + 1.5, z, 3.0 - p * 2.5, -angle, 6);
+                if (time % 20 == 0) sound(level, boss, SoundEvents.PARROT_FLY, 0.6F);
+            }
+            case LOKI -> { // parpadea entre ilusiones
+                if (time == 1) sound(level, boss, SoundEvents.WITCH_CELEBRATE, 0.8F);
+                ring(level, ParticleTypes.WITCH, x, y + 1.5, z, 1.8, angle, 6);
+                if (time % 10 == 0) {
+                    particles(level, ParticleTypes.POOF, x + Math.cos(time) * 3, y + 1, z + Math.sin(time) * 3, 25, 0.4, 0.8);
+                    sound(level, boss, SoundEvents.ILLUSIONER_MIRROR_MOVE, 0.8F + p);
+                }
+            }
+            case HEL -> { // se congela y se hace pedazos
+                if (time == 1) sound(level, boss, SoundEvents.GLASS_BREAK, 0.4F);
+                particles(level, ParticleTypes.SNOWFLAKE, x, y + 2, z, 25, 1.2, 1.5);
+                ring(level, ParticleTypes.SOUL_FIRE_FLAME, x, y + 0.1, z, 2.0 + p, -angle, 8);
+                if (time % 15 == 0) sound(level, boss, SoundEvents.PLAYER_HURT_FREEZE, 0.6F + p);
+            }
         }
     }
 
@@ -80,6 +106,23 @@ public final class DeathEffects {
                 particles(level, ParticleTypes.SOUL, x, y + 1, z, 120, 2.0, 1.0);
                 particles(level, ParticleTypes.SOUL_FIRE_FLAME, x, y + 0.3, z, 200, 2.0, 0.2);
                 sound(level, boss, SoundEvents.GENERIC_EXPLODE, 0.5F);
+            }
+            case THOR -> {
+                for (int i = 0; i < 4; i++) bolt(level, x + (i % 2) * 4 - 2, y, z + (i / 2) * 4 - 2);
+                particles(level, ParticleTypes.EXPLOSION, x, y + 1, z, 20, 2.0, 1.0);
+            }
+            case ODIN -> {
+                particles(level, ParticleTypes.SQUID_INK, x, y + 2, z, 300, 1.0, 1.0);
+                sound(level, boss, SoundEvents.WOLF_GROWL, 0.4F);
+            }
+            case LOKI -> {
+                particles(level, ParticleTypes.TOTEM_OF_UNDYING, x, y + 2, z, 200, 1.0, 1.0);
+                sound(level, boss, SoundEvents.ENDERMAN_TELEPORT, 0.6F);
+            }
+            case HEL -> {
+                particles(level, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.BLUE_ICE.defaultBlockState()),
+                        x, y + 2, z, 400, 1.0, 1.5);
+                sound(level, boss, SoundEvents.GLASS_BREAK, 0.6F);
             }
         }
     }

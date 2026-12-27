@@ -49,6 +49,28 @@ public class ClientSetup {
             }
             case AH_PUCH -> // tiembla y se hunde en el inframundo
                 pose.translate(Mth.sin(t * 2.5F) * 0.12D, -p * p * 4.5D, Mth.cos(t * 3.1F) * 0.12D);
+            case THOR -> { // nueve pasos hacia atras y cae
+                float walk = Math.min(1.0F, p / 0.72F);
+                float fall = Mth.clamp((p - 0.72F) / 0.18F, 0.0F, 1.0F);
+                pose.translate(0.0D, Math.abs(Mth.sin(walk * 9.0F * Mth.PI)) * 0.15D, walk * 2.5D);
+                pose.mulPose(Axis.XP.rotationDegrees(fall * fall * 90.0F));
+            }
+            case ODIN -> { // lo succiona el torbellino
+                pose.translate(0.0D, p * p * 1.5D, 0.0D);
+                pose.mulPose(Axis.YP.rotationDegrees(p * p * p * 1800.0F));
+                float s = 1.0F - p * p * 0.95F;
+                pose.scale(s, s * (1.0F + p), s);
+            }
+            case LOKI -> { // salta de un lado a otro entre ilusiones
+                int step = (int) (t / 5.0F);
+                pose.translate(Mth.sin(step * 2.4F) * p * 2.0D, 0.0D, Mth.cos(step * 2.4F) * p * 2.0D);
+                float s = step % 2 == 0 ? 1.0F : 1.0F - p * 0.8F;
+                pose.scale(s, s, s);
+            }
+            case HEL -> { // se queda rigida, tiembla y estalla
+                pose.translate(Mth.sin(t * 4.0F) * p * p * 0.15D, p * 0.4D, 0.0D);
+                if (p > 0.9F) pose.scale(1.0F + (p - 0.9F) * 3.0F, 1.0F - (p - 0.9F) * 9.0F, 1.0F + (p - 0.9F) * 3.0F);
+            }
         }
     }
 
@@ -63,6 +85,10 @@ public class ClientSetup {
             super(ctx, new HumanoidModel<>((switch (god) {
                 case TLALOC -> GodModels.tlaloc();
                 case HUITZILOPOCHTLI -> GodModels.huitzilopochtli();
+                case THOR -> GodModels.thor();
+                case ODIN -> GodModels.odin();
+                case LOKI -> GodModels.loki();
+                case HEL -> GodModels.hel();
                 default -> GodModels.ahpuch();
             }).bakeRoot()), 0.8F);
             this.texture = texture(god);

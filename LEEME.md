@@ -1,4 +1,4 @@
-# Panteón Mexica y Maya (Forge 1.20.1)
+# Panteón de los Dioses (Forge 1.20.1)
 
 ## Cómo convertirlo en un .jar
 1. Instala el **JDK 17** (por ejemplo, Temurin 17).
@@ -27,6 +27,16 @@ y a los lados de la sala hay dos cámaras del tesoro.
 | Ah Puch | Bosque oscuro, taiga | Hueso | Marchitamiento, robo de vida, esqueletos | Guadaña de Xibalbá (robo de vida) |
 
 El tercer ataque aparece cuando el jefe baja de la mitad de vida.
+
+## Dioses nórdicos
+| Dios | Dónde | Ofrenda | Arma | Encantamiento |
+|---|---|---|---|---|
+| Thor | Pradera, colinas ventosas | Lingote de hierro | Mjölnir | Fuerza del Trueno |
+| Odín | Llanuras | Saco de tinta | Gungnir | Sabiduría Rúnica |
+| Loki | Bosque de abedules o de flores | Manzana | Lævateinn | Engaño |
+| Hel | Llanuras o taiga nevadas | Bola de nieve | Sultr | Aliento de Helheim |
+
+En los templos nórdicos la entrada está al frente y los cofres con la ofrenda, dentro de la sala.
 
 ## Armas encantadas
 Cada arma cae ya encantada, con su encantamiento exclusivo en nivel I. El jefe suelta además el libro de

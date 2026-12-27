@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "panteon:block/cabeza_thor"
+  },
+  "facing=east": {
+   "model": "panteon:block/cabeza_thor",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "panteon:block/cabeza_thor",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "panteon:block/cabeza_thor",
+   "y": 270
+  }
+ }
+}
