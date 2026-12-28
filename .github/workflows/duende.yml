@@ -1,0 +1,56 @@
+name: Compilar Duende
+
+on:
+  push:
+    paths: ["duende/**", ".github/workflows/duende.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FORGE: 1.20.1-47.3.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Descargar el MDK de Forge
+        run: |
+          curl -fLo mdk.zip "https://maven.minecraftforge.net/net/minecraftforge/forge/$FORGE/forge-$FORGE-mdk.zip"
+          unzip -q mdk.zip -d mdk
+          rm -rf mdk/src
+          cp -r duende/src mdk/src
+          cp duende/probar.sh mdk/
+          sed -i 's/^mod_id=.*/mod_id=duende/; s/^mod_group_id=.*/mod_group_id=com.duende/; s/^mod_version=1.0.0/' mdk/gradle.properties
+      - name: Compilar
+        working-directory: mdk
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon 2>&1 | tee build.txt
+          status=${PIPESTATUS[0]}
+          grep -E "error:" build.txt | head -9 | while read -r line; do echo "::error::$line"; done
+          exit $status
+      - uses: actions/upload-artifact@v4
+        with:
+          name: duende-jar
+          path: mdk/build/libs/*.jar
+      - name: Probar en un servidor
+        working-directory: mdk
+        run: |
+          bash probar.sh
+          bad='/(ERROR|FATAL)\]|Exception|Couldn.t |Failed to |Parsing error|Unknown registry|Incorrect argument|Unknown or incomplete|There is no |could not be '
+          grep -E "$bad" log.txt | grep -vE "authlib|yggdrasil|session|Realms|UnknownHost|oshi|advancement" > fallos.txt || true
+          head -9 fallos.txt | while read -r line; do echo "::warning::${line:0:400}"; done
+          grep -E "Done \(|Generated|Summoned|entity data|damage|Stopping server" log.txt | cut -c1-200 | head -30 | tr '\n' '~' | sed 's/~/%0A/g; s/^/::notice::/'
+          echo
+          grep -q "Done (" log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: registro-servidor
+          path: |
+            mdk/log.txt
+            mdk/fallos.txt
