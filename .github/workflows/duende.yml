@@ -44,7 +44,7 @@ jobs:
           bad='/(ERROR|FATAL)\]|Exception|Couldn.t |Failed to |Parsing error|Unknown registry|Incorrect argument|Unknown or incomplete|There is no |could not be '
           grep -E "$bad" log.txt | grep -vE "authlib|yggdrasil|session|Realms|UnknownHost|oshi|advancement" > fallos.txt || true
           head -9 fallos.txt | while read -r line; do echo "::warning::${line:0:400}"; done
-          grep -E "Done \(|Generated|Summoned|entity data|damage|Stopping server" log.txt | cut -c1-200 | head -30 | tr '\n' '~' | sed 's/~/%0A/g; s/^/::notice::/'
+          grep "Server thread" log.txt | grep -E "Done \(|Generated|Summoned|entity data|damage|No entity|Stopping server" | cut -c1-200 | head -30 | tr '\n' '~' | sed 's/~/%0A/g; s/^/::notice::/'
           echo
           grep -q "Done (" log.txt
       - uses: actions/upload-artifact@v4
