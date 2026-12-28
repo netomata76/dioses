@@ -1,18 +1,11 @@
 {
   "type": "devorador:abismo",
   "generator": {
-    "type": "minecraft:flat",
-    "settings": {
-      "biome": "devorador:abismo",
-      "layers": [
-        {
-          "block": "minecraft:air",
-          "height": 1
-        }
-      ],
-      "structure_overrides": [],
-      "features": false,
-      "lakes": false
+    "type": "minecraft:noise",
+    "settings": "devorador:abismo",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "devorador:abismo"
     }
   }
 }

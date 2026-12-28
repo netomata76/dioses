@@ -23,3 +23,26 @@ Se fabrica con los fragmentos que suelta el jefe: hoja arriba y a los lados (3),
 | Paso Astral II | Agachado + clic derecho: teletransporte |
 
 También trae Filo VI, Botín IV, Irrompibilidad V y Reparación.
+
+## Explorar el Abismo
+Baja por la escalinata de la arena (lado del portal). Para una generación limpia usa un mundo nuevo.
+Hay islas naturales y cuatro estructuras con cofres:
+
+| Estructura | Comando `/locate structure` (dentro del Abismo) | Botín principal |
+|---|---|---|
+| Torre de los acólitos | `devorador:torre` | Cristales, esencia, libros |
+| Fortaleza de los guardianes | `devorador:fortaleza` | Placas, diamantes, equipo encantado |
+| Navío del vacío | `devorador:navio` | Colmillos, esmeraldas, a veces élitros |
+| Jardín de cristales | `devorador:jardin` | Cristales, frutos del Abismo |
+
+Si caes al vacío vuelves al último suelo que pisaste y pierdes vida.
+
+## Secuaces y armadura
+- **Acólito:** dispara rayos. Suelta esencia.
+- **Guardián:** golpe sísmico. Suelta placas.
+- **Acechador:** aparece a tu espalda y marchita. Suelta colmillos.
+
+**Armadura del Vacío:** placas + esencia + cristal. Con el set completo: visión nocturna, resistencia y caída lenta.
+- Yelmo: `PCP / E E`  Peto: `E E / PCP / PPP`  Grebas: `PCP / E E / P P`  Botas: `E E / P P`
+
+**Fruto del Abismo:** manzana dorada rodeada de 4 colmillos.

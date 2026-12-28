@@ -2,10 +2,15 @@ package com.devorador;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.layers.EyesLayer;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraftforge.api.distmarker.Dist;
@@ -18,6 +23,46 @@ public class ClientSetup {
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(Devorador.BOSS.get(), BossRenderer::new);
+        for (Minion.Kind kind : Minion.Kind.values()) {
+            event.registerEntityRenderer(Devorador.MINIONS.get(kind).get(), ctx -> new MinionRenderer(ctx, kind));
+        }
+    }
+
+    /** Capa que brilla en la oscuridad (ojos, runas y nucleos). */
+    private static class Glow<T extends LivingEntity, M extends EntityModel<T>> extends EyesLayer<T, M> {
+        private final RenderType type;
+
+        Glow(RenderLayerParent<T, M> parent, String name) {
+            super(parent);
+            type = RenderType.eyes(new ResourceLocation(Devorador.MODID, "textures/entity/" + name + "_brillo.png"));
+        }
+
+        @Override
+        public RenderType renderType() {
+            return type;
+        }
+    }
+
+    private static class MinionRenderer extends HumanoidMobRenderer<Minion, HumanoidModel<Minion>> {
+        private final ResourceLocation texture;
+        private final float size;
+
+        MinionRenderer(EntityRendererProvider.Context ctx, Minion.Kind kind) {
+            super(ctx, new HumanoidModel<>(MinionShapes.create(kind).bakeRoot()), kind.width * 0.6F);
+            texture = new ResourceLocation(Devorador.MODID, "textures/entity/" + kind.id + ".png");
+            size = kind == Minion.Kind.GUARDIAN ? 1.45F : kind == Minion.Kind.ACECHADOR ? 1.15F : 1.0F;
+            addLayer(new Glow<>(this, kind.id));
+        }
+
+        @Override
+        protected void scale(Minion minion, PoseStack pose, float partialTick) {
+            pose.scale(size, size, size);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(Minion minion) {
+            return texture;
+        }
     }
 
     /** Humanoide con alas que aletean y esferas que giran a su alrededor. */
@@ -46,12 +91,13 @@ public class ClientSetup {
                 new ResourceLocation(Devorador.MODID, "textures/entity/devorador.png");
 
         BossRenderer(EntityRendererProvider.Context ctx) {
-            super(ctx, new BossModel(BossShape.create().bakeRoot()), 1.8F);
+            super(ctx, new BossModel(BossShape.create().bakeRoot()), 2.8F);
+            addLayer(new Glow<>(this, "devorador"));
         }
 
         @Override
         protected void scale(Boss boss, PoseStack pose, float partialTick) {
-            pose.scale(2.2F, 2.2F, 2.2F);
+            pose.scale(3.5F, 3.5F, 3.5F);
         }
 
         @Override

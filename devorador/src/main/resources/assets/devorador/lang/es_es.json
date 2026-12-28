@@ -20,5 +20,20 @@
   "msg.devorador.dimension": "El altar solo responde en el Abismo",
   "msg.devorador.offering": "El altar exige una estrella del Nether",
   "msg.devorador.awake": "El Devorador ya despertó",
-  "msg.devorador.shield": "¡Destruye los cristales de los pilares!"
+  "msg.devorador.shield": "¡Destruye los cristales de los pilares!",
+  "entity.devorador.acolito": "Acólito del Vacío",
+  "entity.devorador.guardian": "Guardián de Obsidiana",
+  "entity.devorador.acechador": "Acechador del Abismo",
+  "item.devorador.huevo_acolito": "Huevo de Acólito",
+  "item.devorador.huevo_guardian": "Huevo de Guardián",
+  "item.devorador.huevo_acechador": "Huevo de Acechador",
+  "item.devorador.esencia_vacio": "Esencia del Vacío",
+  "item.devorador.placa_guardian": "Placa de Guardián",
+  "item.devorador.colmillo_acechador": "Colmillo de Acechador",
+  "item.devorador.cristal_abismo": "Cristal del Abismo",
+  "item.devorador.fruto_abismo": "Fruto del Abismo",
+  "item.devorador.vacio_helmet": "Yelmo del Vacío",
+  "item.devorador.vacio_chestplate": "Peto del Vacío",
+  "item.devorador.vacio_leggings": "Grebas del Vacío",
+  "item.devorador.vacio_boots": "Botas del Vacío"
 }

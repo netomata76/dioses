@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "E E",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "item": "devorador:placa_guardian"
+    },
+    "E": {
+      "item": "devorador:esencia_vacio"
+    }
+  },
+  "result": {
+    "item": "devorador:vacio_boots"
+  }
+}

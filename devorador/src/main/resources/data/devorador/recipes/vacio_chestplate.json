@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "E E",
+    "PCP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "devorador:placa_guardian"
+    },
+    "E": {
+      "item": "devorador:esencia_vacio"
+    },
+    "C": {
+      "item": "devorador:cristal_abismo"
+    }
+  },
+  "result": {
+    "item": "devorador:vacio_chestplate"
+  }
+}

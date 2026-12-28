@@ -20,5 +20,20 @@
   "msg.devorador.dimension": "The altar only answers in the Abyss",
   "msg.devorador.offering": "The altar demands a Nether Star",
   "msg.devorador.awake": "The World Eater is already awake",
-  "msg.devorador.shield": "Destroy the crystals on the pillars!"
+  "msg.devorador.shield": "Destroy the crystals on the pillars!",
+  "entity.devorador.acolito": "Void Acolyte",
+  "entity.devorador.guardian": "Obsidian Guardian",
+  "entity.devorador.acechador": "Abyss Stalker",
+  "item.devorador.huevo_acolito": "Acolyte Spawn Egg",
+  "item.devorador.huevo_guardian": "Guardian Spawn Egg",
+  "item.devorador.huevo_acechador": "Stalker Spawn Egg",
+  "item.devorador.esencia_vacio": "Void Essence",
+  "item.devorador.placa_guardian": "Guardian Plate",
+  "item.devorador.colmillo_acechador": "Stalker Fang",
+  "item.devorador.cristal_abismo": "Abyss Crystal",
+  "item.devorador.fruto_abismo": "Abyss Fruit",
+  "item.devorador.vacio_helmet": "Void Helmet",
+  "item.devorador.vacio_chestplate": "Void Chestplate",
+  "item.devorador.vacio_leggings": "Void Leggings",
+  "item.devorador.vacio_boots": "Void Boots"
 }

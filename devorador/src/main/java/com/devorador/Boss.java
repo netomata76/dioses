@@ -145,7 +145,7 @@ public class Boss extends Monster {
     }
 
     private void volley() {
-        Vec3 from = position().add(0, 3.5D, 0);
+        Vec3 from = position().add(0, 5.5D, 0);
         for (Player p : players(48)) {
             Vec3 line = p.getEyePosition().subtract(from);
             for (int i = 1; i < 30; i++) particles(ParticleTypes.WITCH, from.add(line.scale(i / 30.0D)), 3, 0.1D);
@@ -182,7 +182,7 @@ public class Boss extends Monster {
         teleportTo(target.getX(), target.getY(), target.getZ());
         particles(ParticleTypes.SONIC_BOOM, position().add(0, 1, 0), 8, 2.0D);
         sound(SoundEvents.WARDEN_SONIC_BOOM);
-        for (Player p : players(7)) {
+        for (Player p : players(10)) {
             Vec3 away = p.position().subtract(position()).normalize();
             p.setDeltaMovement(away.x * 1.2D, 0.8D, away.z * 1.2D);
             p.hurtMarked = true;
@@ -192,7 +192,7 @@ public class Boss extends Monster {
 
     private void blackHole() {
         pull--;
-        Vec3 center = position().add(0, 2, 0);
+        Vec3 center = position().add(0, 3.5D, 0);
         particles(ParticleTypes.PORTAL, center, 60, 3.0D);
         for (Player p : players(32)) {
             Vec3 in = center.subtract(p.position()).normalize().scale(0.09D);
@@ -207,9 +207,11 @@ public class Boss extends Monster {
     }
 
     private void summon(LivingEntity target) {
-        EntityType<? extends Mob> type = phase() == 3 ? EntityType.WITHER_SKELETON : EntityType.ENDERMITE;
-        if (level().getEntitiesOfClass(Mob.class, getBoundingBox().inflate(40), m -> m.getType() == type).size() >= 8) return;
-        for (int i = 0; i < 4; i++) {
+        Minion.Kind[] kinds = Minion.Kind.values();
+        Minion.Kind kind = phase() == 3 ? kinds[random.nextInt(kinds.length)] : Minion.Kind.ACOLITO;
+        EntityType<? extends Mob> type = Devorador.MINIONS.get(kind).get();
+        if (level().getEntitiesOfClass(Mob.class, getBoundingBox().inflate(40), m -> m instanceof Minion).size() >= 6) return;
+        for (int i = 0; i < 3; i++) {
             BlockPos pos = blockPosition().offset(random.nextInt(7) - 3, 0, random.nextInt(7) - 3);
             Mob mob = type.spawn((ServerLevel) level(), pos, MobSpawnType.MOB_SUMMONED);
             if (mob != null) mob.setTarget(target);

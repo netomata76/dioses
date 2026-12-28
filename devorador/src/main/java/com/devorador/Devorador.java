@@ -7,6 +7,15 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
+import java.util.EnumMap;
+import java.util.Map;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -40,7 +49,10 @@ public class Devorador {
 
     public static final RegistryObject<EntityType<Boss>> BOSS = ENTITIES.register("devorador",
             () -> EntityType.Builder.of(Boss::new, MobCategory.MONSTER)
-                    .sized(1.6F, 4.4F).fireImmune().clientTrackingRange(12).build(MODID + ":devorador"));
+                    .sized(2.4F, 7.0F).fireImmune().clientTrackingRange(12).build(MODID + ":devorador"));
+
+    public static final Map<Minion.Kind, RegistryObject<EntityType<Minion>>> MINIONS = new EnumMap<>(Minion.Kind.class);
+    private static final Map<Minion.Kind, RegistryObject<Item>> MINION_EGGS = new EnumMap<>(Minion.Kind.class);
 
     public static final RegistryObject<Block> PORTAL = BLOCKS.register("portal_abismo", () -> new PortalBlock(unbreakable()));
     public static final RegistryObject<Block> ALTAR = BLOCKS.register("altar_devorador", () -> new AltarBlock(unbreakable()));
@@ -72,7 +84,31 @@ public class Devorador {
     private static final RegistryObject<Item> EGG = ITEMS.register("huevo_devorador",
             () -> new ForgeSpawnEggItem(BOSS, 0x140A28, 0xC040FF, new Item.Properties()));
 
+    public static final RegistryObject<Item> ESSENCE = ITEMS.register("esencia_vacio", Devorador::material);
+    public static final RegistryObject<Item> PLATE = ITEMS.register("placa_guardian", Devorador::material);
+    public static final RegistryObject<Item> FANG = ITEMS.register("colmillo_acechador", Devorador::material);
+    public static final RegistryObject<Item> CRYSTAL = ITEMS.register("cristal_abismo", Devorador::material);
+    private static final RegistryObject<Item> FRUIT = ITEMS.register("fruto_abismo", () -> new Item(new Item.Properties()
+            .rarity(Rarity.RARE).food(new FoodProperties.Builder().nutrition(8).saturationMod(1.2F).alwaysEat()
+                    .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 200, 1), 1.0F)
+                    .effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 2400, 1), 1.0F)
+                    .build())));
+    private static final Map<ArmorItem.Type, RegistryObject<Item>> ARMOR = new EnumMap<>(ArmorItem.Type.class);
+
     static {
+        for (ArmorItem.Type type : ArmorItem.Type.values()) {
+            ARMOR.put(type, ITEMS.register("vacio_" + type.getName(), () -> new ArmorItem(VoidArmor.INSTANCE, type,
+                    new Item.Properties().rarity(Rarity.EPIC).fireResistant())));
+        }
+        for (Minion.Kind kind : Minion.Kind.values()) {
+            RegistryObject<EntityType<Minion>> entity = ENTITIES.register(kind.id, () -> EntityType.Builder
+                    .<Minion>of((t, level) -> new Minion(t, level, kind), MobCategory.MONSTER)
+                    .sized(kind.width, kind.height).fireImmune().build(MODID + ":" + kind.id));
+            MINIONS.put(kind, entity);
+            MINION_EGGS.put(kind, ITEMS.register("huevo_" + kind.id,
+                    () -> new ForgeSpawnEggItem(entity, 0x1E1230, 0x8030C0, new Item.Properties())));
+        }
+
         TABS.register("devorador", () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.devorador"))
                 .icon(() -> new ItemStack(WEAPON.get()))
@@ -86,12 +122,23 @@ public class Devorador {
                     out.accept(FRAG_CORE.get());
                     out.accept(HEAD_ITEM.get());
                     out.accept(EGG.get());
+                    MINION_EGGS.values().forEach(egg -> out.accept(egg.get()));
+                    ARMOR.values().forEach(piece -> out.accept(piece.get()));
+                    out.accept(ESSENCE.get());
+                    out.accept(PLATE.get());
+                    out.accept(FANG.get());
+                    out.accept(CRYSTAL.get());
+                    out.accept(FRUIT.get());
                 })
                 .build());
     }
 
     private static Item fragment() {
         return new Item(new Item.Properties().rarity(Rarity.EPIC).fireResistant());
+    }
+
+    private static Item material() {
+        return new Item(new Item.Properties().rarity(Rarity.UNCOMMON));
     }
 
     private static BlockBehaviour.Properties unbreakable() {
@@ -105,6 +152,12 @@ public class Devorador {
         ENTITIES.register(bus);
         ENCHANTS.register(bus);
         TABS.register(bus);
-        bus.addListener((EntityAttributeCreationEvent e) -> e.put(BOSS.get(), Boss.attributes().build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> {
+            e.put(BOSS.get(), Boss.attributes().build());
+            MINIONS.forEach((kind, type) -> e.put(type.get(), Minion.attributes(kind).build()));
+        });
+        bus.addListener((SpawnPlacementRegisterEvent e) -> MINIONS.values().forEach(type ->
+                e.register(type.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                        Minion::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE)));
     }
 }

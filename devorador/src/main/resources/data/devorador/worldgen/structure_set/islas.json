@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "devorador:torre",
+      "weight": 3
+    },
+    {
+      "structure": "devorador:fortaleza",
+      "weight": 2
+    },
+    {
+      "structure": "devorador:navio",
+      "weight": 2
+    },
+    {
+      "structure": "devorador:jardin",
+      "weight": 3
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 10,
+    "separation": 5,
+    "salt": 55012377
+  }
+}
