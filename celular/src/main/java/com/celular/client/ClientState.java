@@ -12,6 +12,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.client.event.RenderGuiEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -106,6 +107,15 @@ public final class ClientState {
         mc.options.hideGui = hudWasHidden;
         sound(SoundEvents.NOTE_BLOCK_HAT.value(), 2.0F);
         mc.setScreen(new PhoneScreen(PhoneScreen.App.GALLERY));
+    }
+
+    /** Aviso en pantalla mientras hay una llamada con el celular cerrado. */
+    @SubscribeEvent
+    public static void onHud(RenderGuiEvent.Post event) {
+        if (!callState.equals("active") || Minecraft.getInstance().screen instanceof PhoneScreen) return;
+        String text = "En llamada con " + callName + (Voice.isRecording() ? "  ● micrófono encendido" : "");
+        event.getGuiGraphics().drawString(Minecraft.getInstance().font, text, 6, 6,
+                Voice.isRecording() ? 0xFF5050 : 0x60FF80);
     }
 
     @SubscribeEvent
