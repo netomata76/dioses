@@ -24,7 +24,7 @@ jobs:
           rm -rf mdk/src
           cp -r duende/src mdk/src
           cp duende/probar.sh mdk/
-          sed -i 's/^mod_id=.*/mod_id=duende/; s/^mod_group_id=.*/mod_group_id=com.duende/; s/^mod_version=1.0.0/' mdk/gradle.properties
+          sed -i 's/^mod_id=.*/mod_id=duende/; s/^mod_group_id=.*/mod_group_id=com.duende/; s/^mod_version=.*/mod_version=1.0.0/' mdk/gradle.properties
       - name: Compilar
         working-directory: mdk
         run: |
