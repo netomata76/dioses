@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " H ",
+    "HNH",
+    " E "
+  ],
+  "key": {
+    "H": {
+      "item": "devorador:fragmento_hoja"
+    },
+    "N": {
+      "item": "devorador:nucleo_del_vacio"
+    },
+    "E": {
+      "item": "devorador:fragmento_empunadura"
+    }
+  },
+  "result": {
+    "item": "devorador:filo_del_fin",
+    "nbt": "{Enchantments:[{id:\"devorador:corte_dimensional\",lvl:3s},{id:\"devorador:sed_del_vacio\",lvl:3s},{id:\"devorador:singularidad\",lvl:3s},{id:\"devorador:paso_astral\",lvl:2s},{id:\"minecraft:sharpness\",lvl:6s},{id:\"minecraft:looting\",lvl:4s},{id:\"minecraft:unbreaking\",lvl:5s},{id:\"minecraft:mending\",lvl:1s}]}"
+  }
+}

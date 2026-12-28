@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "devorador:block/cabeza_devorador",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "devorador:block/cabeza_devorador",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "devorador:block/cabeza_devorador",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "devorador:block/cabeza_devorador",
+      "y": 270
+    }
+  }
+}

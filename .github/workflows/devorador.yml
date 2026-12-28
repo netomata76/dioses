@@ -1,0 +1,35 @@
+name: Compilar Devorador
+
+on:
+  push:
+    paths: ["devorador/**", ".github/workflows/devorador.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      FORGE: 1.20.1-47.3.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Descargar el MDK de Forge
+        run: |
+          curl -fLo mdk.zip "https://maven.minecraftforge.net/net/minecraftforge/forge/$FORGE/forge-$FORGE-mdk.zip"
+          unzip -q mdk.zip -d mdk
+          rm -rf mdk/src
+          cp -r devorador/src mdk/src
+          sed -i 's/^mod_id=.*/mod_id=devorador/; s/^mod_group_id=.*/mod_group_id=com.devorador/; s/^mod_version=.*/mod_version=1.0.0/' mdk/gradle.properties
+          sed -i "s/^archivesName = .*/archivesName = 'devorador'/; s/archivesName = mod_id/archivesName = 'devorador'/" mdk/build.gradle
+      - name: Compilar
+        working-directory: mdk
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: devorador-jar
+          path: mdk/build/libs/*.jar
